@@ -11,7 +11,7 @@
 <section class="contact-section">
     <div class="left-content">
         <Doodle variant="sparkle" size={38} color="#fbf9f9" style="position: absolute; top: -36px; left: 2px;" />
-        <h1>Let’s create <br><i>with purpose.</i></h1>
+        <h1>Let’s create</h1>
         <span class="hand-note">
             schreib mir, ich freu mich wirklich
         </span>

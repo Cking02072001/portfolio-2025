@@ -24,7 +24,7 @@
 
     // ─── Items ────────────────────────────────────────────────────────────────
 
-    type ItemType = 'polaroid' | 'text' | 'postit' | 'sticker' | 'stamp' | 'tape' | 'pill' | 'music';
+    type ItemType = 'polaroid' | 'text' | 'postit' | 'sticker' | 'stamp' | 'tape' | 'pill' | 'foto';
 
     interface Item {
         id: string;
@@ -84,8 +84,8 @@
             T('ich bin celina —', 540, 70, -1, 32),
             T('grafik- & ux-designerin aus tirol', 546, 122, -1.5, 22),
             T('gestaltet mit kopf, herz & dickkopf', 542, 160, -1, 20, '#272727', 'rgba(211,84,109,0.16)'),
-            { id: uid(), type: 'music', x: 560, y: 300, rot: -2, z: zSeed++ },
-            TP(622, 290, 12),
+            { id: uid(), type: 'foto', img: '/Photos/CK/zu-zweit.jpg', x: 592, y: 220, rot: 3, z: zSeed++ },
+            TP(632, 214, 12),
             SK('wave', 800, 120, 8, 1.1),
             SK('starline', 876, 426, -10),
         ],
@@ -568,18 +568,17 @@
                                     style="left:{item.x}px; top:{item.y}px; transform:rotate({item.rot}deg); z-index:{item.z};"
                                     onpointerdown={(e) => itemDown(e, sIdx, item)}
                                 >{item.text}</div>
-                            {:else if item.type === 'music'}
+                            {:else if item.type === 'foto'}
                                 <div
-                                    class="item music"
+                                    class="item foto"
                                     style="left:{item.x}px; top:{item.y}px; transform:rotate({item.rot}deg); z-index:{item.z};"
                                     onpointerdown={(e) => itemDown(e, sIdx, item)}
                                 >
-                                    <span class="music-label">gerade höre ich</span>
-                                    <span class="music-song">Dracula</span>
-                                    <span class="music-artist">Tame Impala</span>
-                                    <div class="music-eq" aria-hidden="true">
-                                        <span></span><span></span><span></span><span></span><span></span><span></span>
-                                    </div>
+                                    <img src={item.img} alt="Celina zu zweit im Abendlicht" draggable="false" />
+                                    <svg viewBox="0 0 60 56" aria-hidden="true">
+                                        <path d="M30 50C14 40 4 29 6 18C8 7 23 5 30 17C35 5 52 5 55 17C58 30 44 41 28 52" />
+                                        <path d="M45 11C49 12 51 15 51 19" />
+                                    </svg>
                                 </div>
                             {:else if item.type === 'stamp'}
                                 <div
@@ -1052,65 +1051,33 @@
         white-space: nowrap;
     }
 
-    .music {
-        width: 180px;
-        background: #272727;
-        border-radius: 8px;
-        padding: 12px 14px 10px;
-        box-shadow: 0 4px 16px rgba(39, 39, 39, 0.28);
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
+    // eingeklebtes Foto mit gemaltem Herz
+    .foto {
+        width: 146px;
+        padding: 7px 7px 9px;
+        background: #fff;
+        box-shadow: 0 3px 14px rgba(39, 39, 39, 0.2);
 
-        .music-label {
-            font-family: 'Caveat', cursive;
-            font-size: 15px;
-            color: #d3546d;
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            pointer-events: none;
         }
 
-        .music-song {
-            font-family: var(--font-heading);
-            font-size: 20px;
-            color: #fbf9f9;
-            line-height: 1.15;
+        svg {
+            position: absolute;
+            right: -22px;
+            bottom: -18px;
+            width: 54px;
+            fill: none;
+            stroke: #d3546d;
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transform: rotate(8deg);
+            pointer-events: none;
         }
-
-        .music-artist {
-            font-family: var(--font-reading);
-            font-size: 11px;
-            letter-spacing: 0.08em;
-            color: rgba(251, 249, 249, 0.55);
-        }
-
-        .music-eq {
-            display: flex;
-            align-items: flex-end;
-            gap: 3px;
-            height: 16px;
-            margin-top: 7px;
-
-            span {
-                width: 4px;
-                height: 100%;
-                border-radius: 2px 2px 0 0;
-                background: #923c56;
-                transform-origin: bottom;
-                animation: eq 1.1s ease-in-out infinite;
-
-                &:nth-child(2n) { background: #d3546d; }
-                &:nth-child(1) { animation-delay: 0s; }
-                &:nth-child(2) { animation-delay: 0.18s; }
-                &:nth-child(3) { animation-delay: 0.36s; }
-                &:nth-child(4) { animation-delay: 0.09s; }
-                &:nth-child(5) { animation-delay: 0.27s; }
-                &:nth-child(6) { animation-delay: 0.45s; }
-            }
-        }
-    }
-
-    @keyframes eq {
-        0%, 100% { transform: scaleY(0.25); }
-        50%      { transform: scaleY(1); }
     }
 
     .draw-canvas {

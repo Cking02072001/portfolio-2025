@@ -17,6 +17,11 @@
     } = $props();
 
     let scrollY = $state(0);
+    let innerHeight = $state(0);
+    let section = $state(/** @type {HTMLElement | undefined} */ (undefined));
+    // Parallax zaehlt ab dieser Section, nicht ab Seitenanfang. Sonst fliegen
+    // die Bilder aus dem Bild, sobald darueber viel Scrollstrecke liegt.
+    let offset = $derived(section ? scrollY - section.offsetTop + innerHeight : 0);
 
     // Pre-defined "random" positions and speeds to ensure consistent server/client rendering
     // Speed > 0 moves up when scrolling down (faster than scroll)
@@ -103,9 +108,9 @@
     }
 </script>
 
-<svelte:window bind:scrollY={scrollY} />
+<svelte:window bind:scrollY={scrollY} bind:innerHeight={innerHeight} />
 
-<section class="parallax-hero">
+<section class="parallax-hero" bind:this={section}>
     
     <!-- Background Images with Parallax -->
     {#each images.slice(0, 7) as src, i}
@@ -117,7 +122,7 @@
             style:top="{layout.top}%"
             style:left="{layout.left}%"
             style:width="{layout.width}px"
-            style:transform="translate3d(0, {scrollY * layout.speed}px, 0)"
+            style:transform="translate3d(0, {offset * layout.speed}px, 0)"
             ondblclick={() => redevelop(i)}
         >
             <img {src} alt="" class:developing={developingIdx.includes(i)} draggable="false" loading="lazy" decoding="async" />

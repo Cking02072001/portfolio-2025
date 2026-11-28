@@ -10,8 +10,8 @@
 
     // No specific script logic needed for this static page
 
-    import Navbar from "$lib/components/Navbar.svelte";
-    import Contact from "$lib/sections/Contact.svelte";
+    import Navbar from "$lib/components/NavPille.svelte";
+    import Footer from "$lib/footer/FooterBrief.svelte";
 
 </script>
 <div class="legal-page">
@@ -112,7 +112,7 @@
 <Navbar />
 <Marquee items={['UI/UX & Webdesign', 'Branding & Logo', 'Social Media & Marketing', 'Grafik, Illustration & Print', '3D & 2D Animation']} speed={30} />
 <div id="kontakt">
-    <Contact />
+    <Footer />
   </div>
 <style lang="scss">
     .legal-page {

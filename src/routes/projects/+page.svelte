@@ -1,6 +1,6 @@
 <script>
-    import Navbar from "$lib/components/Navbar.svelte";
-    import Footer from "$lib/sections/Footer.svelte";
+    import Navbar from "$lib/components/NavPille.svelte";
+    import Footer from "$lib/footer/FooterBrief.svelte";
     import ProjectDetail from "$lib/sections/ProjectDetail.svelte";
     import WIP from "$lib/sections/WIP.svelte";
 
