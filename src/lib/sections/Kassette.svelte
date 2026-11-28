@@ -2,7 +2,7 @@
     // Walkman mit dem Song des Tages
     import { onMount } from 'svelte';
     import Doodle from '$lib/components/Doodle.svelte';
-    import { songs } from '$lib/data/songs';
+    import { songs, firstDay } from '$lib/data/songs';
     import { startTape, endTape } from '$lib/audio/walkman';
 
     let index = $state(0);
@@ -26,7 +26,7 @@
             (song.end ? `&end=${song.end}` : '')
     );
 
-    // Nur der Ton ist zu hoeren. Ist der Ausschnitt vorbei, stoppt die Kassette.
+    // Ist der Ausschnitt vorbei, stoppt die Kassette.
     $effect(() => {
         if (!playing || !song.end) return;
         // Reserve, falls vom Player keine Meldung kommt
@@ -60,16 +60,41 @@
     });
 
     onMount(() => {
-        const now = new Date();
-        const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
-        index = day % songs.length;
-        return () => endTape();
+        // Kalendertag vor Ort, unabhängig von Uhrzeit und Sommerzeit
+        const [y, m, d] = firstDay.split('-').map(Number);
+        const key = (t: number) => new Date(t).toISOString().slice(5, 10);
+        const isSpecial = (t: number) => songs.some((s) => s.dates?.includes(key(t)));
+        const daily = songs.filter((s) => !s.dates);
+
+        const pick = () => {
+            const now = new Date();
+            const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+            const special = songs.findIndex((s) => s.dates?.includes(key(today)));
+            // Sondertage zählen im Wechsel nicht mit, so geht kein Song verloren
+            let days = 0;
+            for (let t = Date.UTC(y, m - 1, d); t < today; t += 86400000) if (!isSpecial(t)) days++;
+            const next = special >= 0 ? special : songs.indexOf(daily[days % daily.length]);
+            if (next !== index && !playing) index = next;
+        };
+        // Vorschau: ?song=2 zeigt den zweiten Song unabhängig vom Datum
+        const preview = Number(new URLSearchParams(location.search).get('song'));
+        if (songs[preview - 1]) {
+            index = preview - 1;
+            return () => endTape();
+        }
+        pick();
+        // wechselt auch, wenn die Seite über Mitternacht offen bleibt
+        const timer = setInterval(pick, 60000);
+        return () => {
+            clearInterval(timer);
+            endTape();
+        };
     });
 </script>
 
 <svelte:window onmessage={message} />
 
-<section class="tape" class:playing>
+<section id="kassette" class="tape" class:playing>
     <div class="columns">
         <div class="walkman" use:seen class:drawn>
             <svg class="sketch" viewBox="0 0 420 500" role="img" aria-label="Walkman mit Kassette: {song.title} von {song.artist}">
@@ -130,17 +155,21 @@
             <h3>{song.title}</h3>
             <Doodle variant="underline" size={170} style="margin: -4px 0 8px 2px;" />
             <p class="artist">{song.artist}</p>
-            {#each song.lines as line}
-                <!-- *Wort* in der Textdatei wird burgunder -->
-                <p class="lyric">{#each line.split(/\*([^*]+)\*/) as part, i}{#if i % 2}<mark>{part}</mark>{:else}{part}{/if}{/each}</p>
-            {/each}
+            <!-- YouTube verlangt einen sichtbaren Player ab 200 x 200 Pixel -->
+            <div class="screen">
+                {#if playing}
+                    <iframe {src} onload={listen} title="{song.artist}: {song.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                {:else}
+                    <button class="start" onclick={start}>
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" /></svg>
+                        Musikvideo abspielen
+                    </button>
+                {/if}
+            </div>
             <small>Kopfhörer auf. Beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</small>
         </div>
     </div>
 
-    {#if playing}
-        <iframe {src} onload={listen} title="Ton: {song.artist}, {song.title}" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>
-    {/if}
 </section>
 
 <style>
@@ -150,10 +179,6 @@
     .state { margin-top: 14px; text-align: center; font: 600 24px Caveat, cursive; color: var(--color-purple); }
     .info h3 { line-height: 1.1; }
     .artist { font-size: 18px; font-weight: 700; margin-bottom: 22px; }
-    @font-face { font-style: italic; font-family: 'RedItalic'; src: url('/fonts/Red/RedHatDisplay-Italic.ttf') format('truetype'); font-display: swap; }
-    .lyric { font: italic 15px / 1.7 'RedItalic', var(--font-reading); max-width: 500px; }
-    @font-face { font-style: italic; font-weight: 700; font-family: 'RedItalic'; src: url('/fonts/Red/RedHatDisplay-BoldItalic.ttf') format('truetype'); font-display: swap; }
-    .lyric mark { background: none; color: var(--color-purple); font-weight: 700; }
     small { display: block; margin-top: 30px; font-size: 12px; opacity: 0.7; }
 
     /* Strichzeichnung wie Brief und Hero */
@@ -198,16 +223,25 @@
     button:hover { text-decoration: none; rotate: -3deg; }
     button[aria-pressed='true'] { background: var(--color-purple); color: var(--color-white); }
 
-    /* Video unsichtbar, nur der Ton laeuft */
-    iframe { position: absolute; left: -9999px; bottom: 0; width: 320px; height: 200px; border: 0; opacity: 0; pointer-events: none; }
+    .screen {
+        width: 100%; max-width: 520px; aspect-ratio: 16 / 9; min-width: 200px; min-height: 220px; overflow: hidden;
+        border: 2.5px solid var(--color-purple); border-radius: var(--radius-full); background: #000000;
+    }
+    iframe { display: block; width: 100%; height: 100%; min-height: 215px; border: 0; }
+    .screen .start { width: 100%; height: 100%; justify-content: center; border: 0; border-radius: 0; color: var(--color-white); }
+    .screen .start:hover { rotate: 0deg; background: var(--color-purple); }
 
     @media (max-width: 800px) {
         .tape { padding: 30px 20px 60px; }
-        .columns { grid-template-columns: minmax(0, 1fr); gap: 50px; text-align: center; }
+        /* Reihenfolge: Titel, Walkman, Musikvideo */
+        .columns { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
+        .info { display: contents; }
+        .walkman { order: 1; margin-top: 10px; }
+        .screen { order: 2; margin-top: 30px; }
+        .info small { order: 3; }
         .walkman { justify-self: center; }
-        .info { order: -1; }
         .info :global(.doodle) { margin-inline: auto !important; }
-        .lyric { margin-inline: auto; }
+        .screen { flex: none; }
     }
     @media (prefers-reduced-motion: reduce) {
         .line, .thin { stroke-dashoffset: 0; }
