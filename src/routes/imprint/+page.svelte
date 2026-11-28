@@ -85,7 +85,7 @@
 
             <h3>2. Hosting</h3>
             <p>
-                This website is hosted by an external service provider. The provider of the pages automatically collects and stores information in so-called server log files, which your browser automatically transmits to us. This includes: IP address, browser type/version, operating system, referrer URL, and time of the server request. This data is not merged with other data sources.
+                This website is hosted by an external service provider (GitHub Pages, GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, USA). The provider of the pages automatically collects and stores information in so-called server log files, which your browser automatically transmits to us. This includes: IP address, browser type/version, operating system, referrer URL, and time of the server request. This data is not merged with other data sources.
             </p>
 
             <h3>3. Data Collection on this Website</h3>
@@ -99,7 +99,13 @@
                 If you contact me via email, your inquiry, including all resulting personal data (name, email address, message), will be stored and processed by me for the purpose of processing your request. I do not pass on this data without your consent.
             </p>
             <h4>Fonts</h4>
-            <p>To ensure a consistent display of fonts, this page uses web fonts. These are hosted locally on my server. When you access a page, your browser loads the required web fonts into your browser cache to display texts and fonts correctly. No connection to third-party servers (e.g., Google Fonts) is established for this purpose, and no personal data is transferred.</p>
+            <p>To ensure a consistent display of fonts, this page uses web fonts. The main fonts are hosted on the same server as this website. The handwriting font (Caveat) is loaded from Google Fonts, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. When you access a page, your browser connects to Google servers and transmits your IP address. The legal basis is my legitimate interest in a consistent presentation of this website (Art. 6 (1) (f) GDPR).</p>
+
+            <h4>Other Embedded Resources</h4>
+            <p>To display 3D graphics, files are loaded from Spline (prod.spline.design). A script is loaded from the content delivery network unpkg.com. In both cases your browser transmits your IP address and technical connection data to these providers, which may be located outside the EU. The legal basis is my legitimate interest in providing this website (Art. 6 (1) (f) GDPR).</p>
+
+            <h4>YouTube Videos</h4>
+            <p>This website embeds music videos from YouTube, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. The videos are embedded in privacy-enhanced mode (youtube-nocookie.com). No connection to YouTube is established until you actively start a video by clicking "Play" or "Musikvideo abspielen". Only then is data such as your IP address, browser information and the page you are visiting transmitted to YouTube, and YouTube may store information on your device. If you are signed in to a Google account, YouTube may be able to associate this with your account. Data may be transferred to Google LLC in the USA, which is certified under the EU-US Data Privacy Framework. The legal basis is your consent given by clicking (Art. 6 (1) (a) GDPR). Further information can be found in Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
 
 
             <h3>4. Your Rights</h3>
