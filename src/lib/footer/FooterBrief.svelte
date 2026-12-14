@@ -42,7 +42,10 @@
         </div>
     </div>
 
-    <a class="imprint" href="/imprint">Impressum &amp; Datenschutz</a>
+    <div class="legal-links">
+        <a class="imprint" href="/imprint">Impressum &amp; Datenschutz</a>
+        <a class="imprint" href="/agb">AGB</a>
+    </div>
 </footer>
 
 <style>
@@ -76,6 +79,7 @@
     dd a { color: var(--color-black); text-decoration: none; }
     dd a:hover { color: var(--color-purple); }
     .imprint { color: var(--color-black); font: 18px var(--font-heading); }
+    .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; }
     @media (max-width: 700px) {
         .card { grid-template-columns: 1fr; padding: 26px; }
         .left { padding: 0 0 26px; border-right: 0; border-bottom: 1.5px solid var(--color-black); }
