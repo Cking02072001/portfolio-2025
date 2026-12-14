@@ -1,5 +1,5 @@
-// Allgemeine Geschäftsbedingungen von Celina.Design, Stand Dezember 2026
-export const agbStand = 'Dezember 2026';
+// Allgemeine Geschäftsbedingungen von Celina.Design, Stand März 2026
+export const agbStand = 'März 2026';
 
 export type AgbClause = { n: string; text: string; list?: string[] };
 export type AgbSection = { n: number; title: string; clauses: AgbClause[] };
