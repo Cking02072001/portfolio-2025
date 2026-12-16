@@ -4,6 +4,7 @@
     import { projects, wipProjects } from '$lib/data/projects';
     import StarSvg from '$lib/svg/StarSvg.svelte';
     import Lightbox from '$lib/components/Lightbox.svelte';
+    import { reveal } from '$lib/actions/reveal';
 
     // Derived state to react to URL changes
     let projectId = $derived($page.url.searchParams.get('id') || "lumina-identity");
@@ -27,6 +28,12 @@
     // Hauptbild und Galerie bilden zusammen die Lightbox-Reihenfolge
     let lightboxImages = $derived([project.mainImage, ...(project.images ?? [])]);
     let lightboxIndex = $state(-1);
+    // Fehlt das Hauptbild noch, zeigt die Seite den Titel auf Papier
+    let mainFailed = $state(false);
+    $effect(() => {
+        projectId;
+        mainFailed = false;
+    });
 
     // Beim Projektwechsel die Lightbox schließen
     $effect(() => {
@@ -94,17 +101,22 @@
 
     <!-- Top Section: Split Layout -->
     <section class="split-intro">
-        <div class="image-column">
+        <div class="image-column" use:reveal={{ y: 36 }}>
+            {#if mainFailed}
+                <div class="paper"><h2>{project.title}</h2><span>Bilder folgen</span></div>
+            {:else}
             <button class="zoom" onclick={() => (lightboxIndex = 0)} aria-label="{project.title} vergrößern">
                 <img
                     src={project.mainImage}
                     alt="{project.title}, {project.shortDescription}"
                     fetchpriority="high"
                     decoding="async"
+                    onerror={() => (mainFailed = true)}
                 />
             </button>
+            {/if}
         </div>
-        <div class="text-column">
+        <div class="text-column" use:reveal={{ delay: 150, stagger: 90, y: 22 }}>
             <h1>{project.title}</h1>
             
             <!-- Safe check for tags array -->
@@ -133,6 +145,9 @@
             {project.pdfLabel || 'Download PDF'}
         </a>
     {/if}
+    {#each project.morePdfs ?? [] as pdf}
+        <a href={pdf.link} target="_blank" rel="noopener noreferrer" class="pdf-button">{pdf.label}</a>
+    {/each}
 </div>
         </div>
     </section>
@@ -141,10 +156,10 @@
     <!-- Only show if there are gallery images -->
     {#if project.images && project.images.length > 0}
         <section class="bento-wall">
-            <h2>Project Gallery</h2>
+            <h2 use:reveal={{ y: 20 }}>Project Gallery</h2>
             <div class="bento-grid">
                 {#each project.images as img, i}
-                    <div class="bento-item" style:grid-column="span {spans[i]}">
+                    <div class="bento-item" style:grid-column="span {spans[i]}" use:reveal={{ delay: (i % 3) * 100, y: 40 }}>
                         <button class="zoom" onclick={() => (lightboxIndex = i + 1)} aria-label="Bild {i + 1} vergrößern">
                             <img
                                 src={img}
@@ -169,6 +184,8 @@
 />
 
 <style lang="scss">
+    .button-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px; }
+
     /* Bilder sind anklickbar und öffnen die Lightbox */
     .zoom {
         display: block;
@@ -242,6 +259,25 @@
         padding: 0 5vw;
         gap: var(--spacing-80);
         margin-bottom: 120px;
+    }
+
+    .paper {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: var(--radius-full);
+        border: 1px dashed rgba(39, 39, 39, 0.35);
+        text-align: center;
+
+        h2 { margin: 0; }
+
+        span {
+            font: 600 26px Caveat, cursive;
+            color: var(--color-purple);
+        }
     }
 
     .image-column {

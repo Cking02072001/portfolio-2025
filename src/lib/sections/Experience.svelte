@@ -1,6 +1,7 @@
 <script lang="ts">
     import SplineScene from "$lib/components/SplineScene.svelte";
     import Doodle from "$lib/components/Doodle.svelte";
+    import { reveal } from "$lib/actions/reveal";
     let {
         leftSceneUrl = "https://prod.spline.design/Zns6jhy-8YuFaQfU/scene.splinecode",
         rightSceneUrl = "https://prod.spline.design/wUJckGf-jJ5Z52Pf/scene.splinecode"
@@ -17,7 +18,7 @@
     </div>
 
     <!-- Middle Column: H3 + Text -->
-    <div class="column middle-col">
+    <div class="column middle-col" use:reveal={{ stagger: 120, y: 24 }}>
         <h3>Ausbildung</h3>
         <Doodle variant="underline" size={140} style="margin:-22px 0 -6px 2px;" />
         <div class="experience-element">
@@ -43,7 +44,7 @@
 
     <!-- Right Column: H3 + Text + H3 + Spline -->
     <div class="column right-col">
-        <div class="text-group">
+        <div class="text-group" use:reveal={{ delay: 150, stagger: 120, y: 24 }}>
             <h3>Experience</h3>
             <Doodle variant="underline" size={140} color="#d3546d" style="margin:-22px 0 -6px 2px;" />
             <div class="experience-element">
@@ -63,7 +64,7 @@
         </div>
         </div>
 
-        <div class="secondary-group" style="margin-top: -60px;">
+        <div class="secondary-group" style="margin-top: -60px;" use:reveal={{ y: 30 }}>
             <h3>Hobbies</h3>
             <div class="spline-container-small" style="margin-top: -30px;">
                 <SplineScene 

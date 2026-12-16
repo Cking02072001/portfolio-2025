@@ -251,7 +251,8 @@
 </div>
 
 <style>
-    .reveal { position: absolute; inset: 0; }
+    /* Seitliches Wischen malt, senkrechtes scrollt weiter */
+    .reveal { position: absolute; inset: 0; touch-action: pan-y; }
     h1 {
         position: absolute; top: 14%; left: 50%; transform: translateX(-50%);
         font-size: 31vw; line-height: 1; color: var(--color-black); white-space: nowrap;

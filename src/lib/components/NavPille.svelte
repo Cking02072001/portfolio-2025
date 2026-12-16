@@ -35,7 +35,11 @@
     let header: HTMLElement;
     let dark = $state(false);
 
+    let progress = $state(0);
+
     function check() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
         const box = header.getBoundingClientRect();
         const stack = document.elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2);
         for (const el of stack) {
@@ -83,12 +87,18 @@
     </nav>
 </header>
 
+<div class="progress" style="transform: scaleX({progress})" aria-hidden="true"></div>
 <StickerRain bind:this={stickers} />
 
 <style>
     header {
         position: fixed; top: 14px; left: 50%; translate: -50% 0; z-index: 100; display: flex; align-items: center; gap: 18px;
         padding: 8px 10px 8px 22px; white-space: nowrap; color: var(--color-black);
+    }
+    /* feine Linie am oberen Rand zeigt, wie weit die Seite gelesen ist */
+    .progress {
+        position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 101; background: var(--color-pink);
+        transform-origin: 0 50%; pointer-events: none; opacity: 0.8; will-change: transform;
     }
     .glass {
         position: absolute; inset: 2px; z-index: -2; border-radius: 15px; background: rgb(255 255 255 / 0.22);
@@ -129,6 +139,8 @@
     @media (max-width: 600px) {
         header { gap: 6px; padding-left: 14px; }
         .logo { width: 34px; }
-        nav a { font-size: 14px; padding: 7px 8px; }
+        .logo { padding: 11px 0; margin-block: -5px; width: 34px; }
+        nav a { font-size: 14px; padding: 12px 8px; }
+        header { padding-block: 4px; }
     }
 </style>

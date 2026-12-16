@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { reveal } from '$lib/actions/reveal';
     import { tick } from 'svelte';
     import Doodle from '$lib/components/Doodle.svelte';
 
@@ -401,7 +402,7 @@
 
 <section class="scrapbook-section" class:developed bind:this={sectionEl}>
 
-    <div class="title-column">
+    <div class="title-column" use:reveal={{ y: 24 }}>
         <h1>Das Scrapbook</h1>
         <div class="title-hint" aria-hidden="true">
             <span>blätter durch & spiel dich</span>
@@ -409,7 +410,7 @@
         </div>
     </div>
 
-    <div class="desk">
+    <div class="desk" use:reveal={{ delay: 120, y: 36 }}>
 
         <!-- Werkzeuge links -->
         <div class="tools">
@@ -684,7 +685,7 @@
     </div>
 
     <!-- Blättern -->
-    <div class="page-nav">
+    <div class="page-nav" use:reveal={{ y: 16 }}>
         <button disabled={currentSpread === 0 || isFlipping} onclick={() => goTo('prev')}>
             ← zurück
         </button>
@@ -1358,19 +1359,20 @@
             justify-content: center;
         }
 
+        .tools .hint { width: 100%; text-align: center; }
+        .tool { min-height: 44px; padding: 8px 4px; }
         .tool svg { width: 56px; height: auto; }
 
-        // Seitenleiste: horizontal scrollbar
+        // Material unter dem Buch: alles sichtbar, Stickerbogen quer darunter
         .side {
-            overflow-x: auto;
             gap: 20px;
             padding: 8px 4px 4px;
-            justify-content: flex-start;
-            flex-wrap: nowrap;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            &::-webkit-scrollbar { display: none; }
+            flex-wrap: wrap;
         }
+
+        .sheet-wrap { width: 100%; }
+        .sheet { width: auto; grid-template-columns: repeat(6, auto); }
+        .sheet-sticker { padding: 7px; }
 
         .stack-wrap, .pad-wrap, .tape-wrap, .sheet-wrap {
             flex-shrink: 0;
@@ -1382,7 +1384,7 @@
         .page-nav {
             gap: var(--spacing-20);
 
-            button { font-size: 16px; }
+            button { font-size: 16px; padding: 10px 4px; }
         }
 
         .add-page { display: none; }

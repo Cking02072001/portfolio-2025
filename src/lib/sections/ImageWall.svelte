@@ -156,6 +156,8 @@
         justify-content: center;
         align-items: center;
         background-color: var(--color-white);
+        /* Luft zum Scrapbook darueber */
+        margin-top: 120px;
     }
 
     .hero-content {
@@ -233,15 +235,41 @@
     }
 
     @media (max-width: 768px) {
+        .parallax-hero {
+            margin-top: 72px;
+        }
+
         .hero-content h1 {
-            font-size: 48px;
+            font-size: 44px;
+            /* heller Hof, damit die Schrift ueber den Fotos lesbar bleibt */
+            text-shadow: 0 0 8px var(--color-white), 0 0 18px var(--color-white), 0 0 32px var(--color-white);
+        }
+
+        /* weicher Papierfleck hinter dem Text */
+        .hero-content::before {
+            content: '';
+            position: absolute;
+            inset: -40px -30px;
+            z-index: -1;
+            background: radial-gradient(closest-side, var(--color-white) 55%, transparent);
+            pointer-events: none;
+        }
+
+        /* eigene Zeile fuer das getippte Wort, damit nichts springt */
+        .hero-content .typed {
+            display: block;
+            min-height: 1.1em;
+        }
+
+        .scatter-image img {
+            opacity: 0.65;
         }
 
         .scatter-image {
             /* FIX 1: Removed 'transform: scale(0.6)' which was overriding the 
                inline parallax transform. Using width instead.
             */
-            width: 140px !important; 
+            width: 128px !important; 
             height: auto;
         }
 

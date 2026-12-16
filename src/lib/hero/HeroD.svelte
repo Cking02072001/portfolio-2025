@@ -143,7 +143,7 @@
         {#if scrolled < LEAD * 1.2}
             <div class="opening" style="translate: {-phase(scrolled, LEAD * 0.45, LEAD * 1.15) * 110}vw 0">
                 <RevealStage reveal={1 - phase(scrolled, LEAD * 0.35, LEAD * 0.65)} />
-                <p class="intro" style="opacity: {1 - phase(scrolled, LEAD * 0.15, LEAD * 0.45)}"><span>fahr mir übers Bild</span></p>
+                <p class="intro" style="opacity: {1 - phase(scrolled, LEAD * 0.15, LEAD * 0.45)}"><span class="mouse">fahr mir übers Bild</span><span class="touch">wisch übers Bild</span></p>
                 <div class="cue" style="opacity: {1 - phase(scrolled, 0, LEAD * 0.2)}" aria-hidden="true">
                     <span>scroll</span>
                     <i></i>
@@ -187,6 +187,11 @@
     @keyframes nudge { 50% { translate: 0 5px; } }
     @media (prefers-reduced-motion: reduce) { .cue i::after, .cue svg { animation: none; } }
     .intro span { font: 600 24px Caveat, cursive; color: var(--color-purple); }
+    .intro .touch { display: none; }
+    @media (hover: none) {
+        .intro .mouse { display: none; }
+        .intro .touch { display: inline; }
+    }
     @media (max-width: 1024px), (orientation: portrait) {
         .intro { top: 82px; bottom: auto; }
     }

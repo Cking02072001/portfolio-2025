@@ -1,6 +1,7 @@
 <script lang="ts">
     import WIPCard from '$lib/components/WIPCard.svelte';
     import Doodle from '$lib/components/Doodle.svelte';
+    import { reveal } from '$lib/actions/reveal';
     import { wipProjects } from '$lib/data/projects';
 
     let scrollContainer: HTMLDivElement;
@@ -13,16 +14,17 @@
 </script>
 
 <section class="wips-section">
-    <div class="title-column">
+    <div class="title-column" use:reveal={{ y: 20 }}>
         <h1>Bits & Pieces</h1>
-        <Doodle variant="sparkle" size={40} color="#fbf9f9" style="position:absolute; top:18%; left:50%; transform:translateX(-50%);" />
+        <span class="title-doodle"><Doodle variant="sparkle" size={40} color="#fbf9f9" style="position:absolute; top:18%; left:50%; transform:translateX(-50%);" /></span>
     </div>
     
     <div class="content-column">
+        <p class="intro" use:reveal={{ y: 16 }}>Kleinere Projekte, Konzepte und Dinge, an denen ich gerade arbeite.</p>
         <div class="carousel-container" bind:this={scrollContainer}>
-            {#each wipProjects as project}
-                <div class="card-wrapper">
-                    <WIPCard imageSrc={project.defaultImage} hoverImageSrc={project.hoverImage} altText={project.title} projectId={project.id} inProgress={project.inProgress} />
+            {#each wipProjects as project, i}
+                <div class="card-wrapper" use:reveal={{ delay: (i % 4) * 90, y: 36 }}>
+                    <WIPCard title={project.title} imageSrc={project.defaultImage} hoverImageSrc={project.hoverImage} altText={project.title} projectId={project.id} inProgress={project.inProgress} />
                 </div>
             {/each}
             <!-- Spacer ensures the last item has padding on the right when scrolling -->
@@ -66,6 +68,10 @@
         flex-shrink: 0;
     }
 
+    .title-doodle {
+        display: contents;
+    }
+
     h1 {
         margin: 0;
         white-space: nowrap;
@@ -81,6 +87,15 @@
         display: flex;
         flex-direction: column;
         overflow: hidden; /* Contains the scroll area */
+    }
+
+    /* kurze Erklaerung ueber den Karten */
+    .intro {
+        padding: 0 var(--spacing-40) var(--spacing-20);
+        max-width: 640px;
+        font: 600 24px / 1.25 Caveat, cursive;
+        color: var(--color-white);
+        opacity: 0.75;
     }
 
     .carousel-container {
@@ -108,6 +123,14 @@
         width: 250px;
         height: 400px;
         flex-shrink: 0; 
+    }
+
+    /* Grosse Bildschirme: Karten etwas groesser */
+    @media (min-width: 1280px) {
+        .card-wrapper {
+            width: 290px;
+            height: 450px;
+        }
     }
 
     .spacer {
@@ -151,6 +174,11 @@
             padding: 60px 0;
         }
 
+        /* liegt sonst quer ueber dem Titel */
+        .title-doodle {
+            display: none;
+        }
+
         .title-column {
             width: 100%;
             height: auto;
@@ -168,6 +196,12 @@
             width: 100%;
             padding-left: 40px;
             order: 2; /* Carousel below controls */
+        }
+
+        .intro {
+            order: 0;
+            padding: 0 20px var(--spacing-20);
+            font-size: 22px;
         }
 
         .controls {
