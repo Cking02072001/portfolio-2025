@@ -17,7 +17,6 @@
     <Navbar />
     <HeroStory />
     <SkillsStory />
-    <ImageWall text="Trust me with your websites" />
     <div id="uber-mich">
       <AboutMe />
     </div>
@@ -25,6 +24,7 @@
     <Experience />
     <!-- <TextCenter /> -->
     <Scrapbook />
+    <ImageWall text="Trust me with your websites" />
     <div id="meine-arbeiten">
     <Projects />
     </div>

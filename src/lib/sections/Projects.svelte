@@ -2,6 +2,7 @@
   import ImageCard from "$lib/components/ImageCard.svelte";
   import StarSvg from "$lib/svg/StarSvg.svelte";
   import Doodle from "$lib/components/Doodle.svelte";
+  import { reveal } from "$lib/actions/reveal";
   import { projects, categories } from "$lib/data/projects";
 
   // State für die aktive Kategorie (Standard: erste Kategorie, meist "Alle")
@@ -17,7 +18,7 @@
 </script>
 
 <section class="projects-section">
-  <div class="header">
+  <div class="header" use:reveal={{ stagger: 140, y: 24 }}>
     <div class="title-wrap">
       <h1>Best of Cases</h1>
       <span class="circle-doodle"><Doodle variant="circle" size={300} rotate={-2} style="position:absolute; top:-24px; left:-34px; z-index:0;" /></span>
@@ -45,7 +46,7 @@
 
   <div class="project-grid">
     {#each filteredProjects as project, i}
-      <div class="grid-item">
+      <div class="grid-item" use:reveal={{ delay: (i % 2) * 130, y: 44 }}>
         <ImageCard
           title={project.title}
           description={project.shortDescription}
@@ -229,6 +230,37 @@
 
     .filter-btn {
       font-size: 18px;
+    }
+  }
+
+  /* Sterne brechen bei schmalen Fenstern unschoen um, aktiv = unterstrichen */
+  @media (max-width: 1100px) {
+    .filters {
+      gap: 0 22px;
+    }
+
+    .filters :global(svg) {
+      display: none;
+    }
+
+    .filter-btn {
+      padding: 10px 0;
+    }
+
+    .filter-btn.active {
+      text-decoration: underline;
+      text-decoration-color: var(--color-purple);
+      text-underline-offset: 6px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .projects-section {
+      padding: 80px 5vw;
+    }
+
+    .header {
+      margin-bottom: var(--spacing-40);
     }
   }
 </style>

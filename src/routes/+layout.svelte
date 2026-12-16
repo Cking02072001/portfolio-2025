@@ -122,6 +122,20 @@
       body::after { display: none; }
     }
 
+    /* Einblenden beim Scrollen, gesteuert von $lib/actions/reveal */
+    .rv {
+      opacity: 0;
+      translate: 0 var(--rv-y, 28px);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) var(--rv-d, 0ms),
+        translate 1.1s cubic-bezier(0.22, 0.7, 0.2, 1) var(--rv-d, 0ms);
+    }
+
+    .rv.rv-in {
+      opacity: 1;
+      translate: 0 0;
+    }
+
     input,
     textarea,
     [contenteditable='true'] {

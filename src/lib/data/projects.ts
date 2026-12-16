@@ -21,6 +21,8 @@ export interface Project {
     projectButtonLabel?: string;
     pdfLink?: string;
     pdfLabel?: string;
+    /** Weitere PDFs, als zusätzliche Buttons neben dem ersten. */
+    morePdfs?: { label: string; link: string }[];
 }
 
 export interface ProjectsData {
@@ -31,6 +33,19 @@ export interface ProjectsData {
 export const categories = ["Alle", "Webdesign", "Brand & Logo", "Social Media & KI Chatbots", "Grafik & Print"];
 
 export const projects: Project[] = [
+    {
+        id: "Anger Alm",
+        tags: ["Webdesign", "Brand & Logo"],
+        title: "Anger Alm",
+        shortDescription: "Webdesign, Brand & Logo",
+        longDescription: "Manche Orte verdienen mehr als ein Logo. Die Anger Alm bekommt ein vollständiges Erscheinungsbild. Von der Markenidentität über das Corporate Design bis zur Website und animierten Elementen, die das Ganze zum Leben bringen. Alles aus einem Guss.",
+        mainImage: "/Photos/Anger Alm/Hero.jpg",
+        images: [],
+        defaultImage: "/Photos/Anger Alm/Card-Idle.jpg",
+        hoverImage: "/Photos/Anger Alm/Card-Hover.jpg",
+        pdfLabel: "Screendesign",
+        pdfLink: "/PDFs/Anger alm/Screendesign.pdf"
+    },
     {
         id: "sascha-lorenz",
         tags: ["Webdesign", "Brand & Logo"],
@@ -277,18 +292,6 @@ export const projects: Project[] = [
 
 export const wipProjects: Project[] = [
     {
-        id: "Anger Alm",
-        inProgress: true,
-        tags: ["Projects", "Webdesign", "Brand & Logo"],
-        title: "Anger Alm",
-        shortDescription: "Komplettes Branddesign mit Identity, CD, Website und Animationen",
-        longDescription: "Manche Orte verdienen mehr als ein Logo. Die Anger Alm bekommt ein vollständiges Erscheinungsbild. Von der Markenidentität über das Corporate Design bis zur Website und animierten Elementen, die das Ganze zum Leben bringen. Alles aus einem Guss. Mehr folgt.",
-        mainImage: "/Photos/Anger Alm/Hero.jpg",
-        images: [],
-        defaultImage: "/Photos/Anger Alm/Card-Idle.jpg",
-        hoverImage: "/Photos/Anger Alm/Card-Hover.jpg"
-    },
-    {
         id: "Edelmanns",
         tags: ["Projects", "Webdesign"],
         title: "Edelmanns Villa & Suites",
@@ -302,70 +305,98 @@ export const wipProjects: Project[] = [
         defaultImage: "/Photos/Edelmanns/Idle.jpg",
         hoverImage: "/Photos/Edelmanns/Hovercard.jpg"
     },
-    /* Warten auf Bildmaterial. Zum Reaktivieren die Kommentarzeichen
-       um den jeweiligen Block entfernen, sobald der Ordner unter
-       static/Photos/ Hero, Idle und Hovercard enthält.
     {
         id: "Sailer",
         inProgress: true,
-        tags: ["Projects", "Webdesign", "Social Media & KI Chatbots"],
+        tags: ["Projects", "Webdesign"],
         title: "Sailer",
-        shortDescription: "Kompletter Website Relaunch in Bento Optik",
-        longDescription: "Vieles bleibt vertraut und wirkt trotzdem völlig neu. Für Sailer wurde die Website von Grund auf neu gedacht. Neue Schriften, neue Komponenten, neues Layout in Bento Boxen für maximale Modernisierung. Entstanden bei © Werbezimmer. Mehr folgt.",
-        mainImage: "/Photos/Sailer/Hero.jpg",
-        images: [],
-        defaultImage: "/Photos/Sailer/Idle.jpg",
-        hoverImage: "/Photos/Sailer/Hovercard.jpg"
+        shortDescription: "Relaunch mit Konzept, Wireframes, Webdesign und KI-Chatbot Rohrbert",
+        longDescription: "Vieles bleibt vertraut und wirkt trotzdem völlig neu. Für Sailer wird der Relaunch von Grund auf gedacht. Vom Konzept über die Wireframes bis zum Webdesign, dazu die ersten vier Entwürfe. Mit dabei ist Rohrbert, der KI-Chatbot der Website. Entstanden bei © Werbezimmer. Mehr folgt.",
+        mainImage: "/Photos/Sailer/sailer main.jpg",
+        images: [
+            "/Photos/Sailer/sailer 1.jpg",
+            "/Photos/Sailer/sailer 2.png"
+        ],
+        defaultImage: "/Photos/Sailer/Idle sailer.png",
+        hoverImage: "/Photos/Sailer/Hovercard sailer.png",
+        pdfLabel: "Screendesign",
+        pdfLink: "/PDFs/sailer/Screendesign.pdf",
+        morePdfs: [{ label: "Erste Entwürfe", link: "/PDFs/sailer/Entwuerfe.pdf" }]
     },
     {
         id: "Dialps",
-        inProgress: true,
         tags: ["Projects", "Webdesign"],
-        title: "Dialps Hotelvertrieb",
-        shortDescription: "Webdesign auf Basis eines neuen Corporate Designs",
-        longDescription: "Vom neuen Corporate Design zur fertigen Seite. Für Dialps Hotelvertrieb entsteht der komplette Weg. Konzept, High Fidelity Wireframe und die finale Live Seite. Entstanden bei © Werbezimmer. Mehr folgt.",
-        mainImage: "/Photos/Dialps/Hero.jpg",
-        images: [],
-        defaultImage: "/Photos/Dialps/Idle.jpg",
-        hoverImage: "/Photos/Dialps/Hovercard.jpg"
+        title: "Dialps",
+        shortDescription: "Webdesign und Konzeption",
+        longDescription: "Struktur zuerst, dann das Design. Für Dialps habe ich Konzeption und Webdesign übernommen. Entstanden bei © Werbezimmer.",
+        mainImage: "/Photos/Dialps/Dialps main.jpg",
+        images: [
+            "/Photos/Dialps/Dialps 01.png",
+            "/Photos/Dialps/Dialps 02.png"
+        ],
+        defaultImage: "/Photos/Dialps/Dialps idle.png",
+        hoverImage: "/Photos/Dialps/Dialps hover.png",
+        pdfLabel: "Screendesign-Entwurf",
+        pdfLink: "/PDFs/Dialps/Screendesign-Entwurf.pdf"
     },
     {
         id: "SGG",
-        inProgress: true,
         tags: ["Projects", "Webdesign"],
         title: "SGG",
-        shortDescription: "Konzept und High Fidelity Entwürfe für eine neue Website",
-        longDescription: "Baustil als Gestaltungsprinzip. Für SGG entstehen Konzept und High Fidelity Entwürfe einer neuen Website inklusive Animationsideen, die das Thema aufgreifen ohne plakativ zu werden. Entstanden bei © Werbezimmer. Mehr folgt.",
-        mainImage: "/Photos/SGG/Hero.jpg",
-        images: [],
-        defaultImage: "/Photos/SGG/Idle.jpg",
-        hoverImage: "/Photos/SGG/Hovercard.jpg"
+        shortDescription: "Konzept und High Fidelity Screendesign für den Relaunch",
+        longDescription: "Für den Relaunch von SGG entstanden Konzept und High Fidelity Screendesign. Erst die Struktur, dann jedes Detail. Entstanden bei © Werbezimmer.",
+        mainImage: "/Photos/SGG/SGG main.jpg",
+        images: [
+            "/Photos/SGG/SGG 3.jpg",
+            "/Photos/SGG/SGG 4.jpg"
+        ],
+        defaultImage: "/Photos/SGG/SGG Idle.png",
+        hoverImage: "/Photos/SGG/SGG Hovercard.png",
+        pdfLabel: "Entwurf",
+        pdfLink: "/PDFs/SGG/Entwurf.pdf"
     },
     {
         id: "LWL",
-        inProgress: true,
         tags: ["Projects", "Webdesign"],
         title: "LWL",
-        shortDescription: "Website Rebranding im Zuge einer nationalen Markenumstellung",
-        longDescription: "Die Marke stellt sich auf nationaler Ebene neu auf und die regionale Website zieht mit. Neue Schriften, überarbeitete Komponenten, ein Auftritt der zur neuen Linie passt. Konzept und Entwürfe. Entstanden bei © Werbezimmer. Mehr folgt.",
-        mainImage: "/Photos/LWL/Hero.jpg",
+        shortDescription: "Konzept mit High Fidelity Screendesign für den Relaunch",
+        longDescription: "Die Marke stellt sich neu auf und die Website zieht mit. Für den Relaunch von LWL entstanden Konzept und High Fidelity Screendesign. Entstanden bei © Werbezimmer.",
+        mainImage: "/Photos/LWL/LWL main.jpg",
         images: [],
-        defaultImage: "/Photos/LWL/Idle.jpg",
-        hoverImage: "/Photos/LWL/Hovercard.jpg"
+        defaultImage: "/Photos/LWL/LWL Idle.png",
+        hoverImage: "/Photos/LWL/LWL Hovercard.png",
+        pdfLabel: "Screendesign",
+        pdfLink: "/PDFs/LWL/Screendesign.pdf"
     },
     {
         id: "TVB Anif",
-        inProgress: true,
         tags: ["Projects", "Webdesign"],
         title: "TVB Anif",
-        shortDescription: "Konzept und Design einzelner Datensatz Module",
-        longDescription: "Veranstaltungen, Unterkünfte, Aktivitäten. Für den TVB Anif gestalte ich die Module dahinter inklusive Detailseiten und angepasster Komponenten. Struktur, die man nicht sieht aber sofort merkt. Entstanden bei © Werbezimmer. Mehr folgt.",
-        mainImage: "/Photos/TVB Anif/Hero.jpg",
+        shortDescription: "Konzeption, Wireframes und Screendesign der Übersichts- und Detailseiten",
+        longDescription: "Aktivitäten, Unterkünfte, Veranstaltungen. Für den TVB Anif habe ich die drei Übersichtsseiten samt allen Detailseiten konzipiert, als Wireframes aufgebaut und im Screendesign umgesetzt. Struktur, die man nicht sieht, aber sofort merkt. Entstanden bei © Werbezimmer.",
+        mainImage: "/Photos/TVB Anif/Anif main.jpg",
         images: [],
-        defaultImage: "/Photos/TVB Anif/Idle.jpg",
-        hoverImage: "/Photos/TVB Anif/Hovercard.jpg"
+        defaultImage: "/Photos/TVB Anif/Anif Idle.png",
+        hoverImage: "/Photos/TVB Anif/Anif Hovercard.png",
+        pdfLabel: "Screens",
+        pdfLink: "/PDFs/anif/Screens.pdf"
     },
-    */
+    {
+        id: "1000 Jahre Prutz",
+        tags: ["Projects", "Webdesign"],
+        title: "1000 Jahre Prutz",
+        shortDescription: "Konzept und Screendesign",
+        longDescription: "Tausend Jahre Geschichte wollen erzählt werden. Für das Jubiläum von Prutz entstanden Konzept und Screendesign. Entstanden bei © Werbezimmer.",
+        mainImage: "/Photos/1000 Jahre Prutz/Prutz main.jpg",
+        images: [
+            "/Photos/1000 Jahre Prutz/Prutz 01.png",
+            "/Photos/1000 Jahre Prutz/Prutz 02.jpg"
+        ],
+        defaultImage: "/Photos/1000 Jahre Prutz/Prutz Idle.png",
+        hoverImage: "/Photos/1000 Jahre Prutz/Prutz Hovercard.png",
+        pdfLabel: "Screendesign",
+        pdfLink: "/PDFs/1000/Screendesign.pdf"
+    },
     {
         id: "Alpin Camping",
         tags: ["Projects", "Webdesign"],

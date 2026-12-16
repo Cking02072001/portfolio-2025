@@ -88,5 +88,12 @@ export const songs: Song[] = [
         dates: ['12-01', '12-10', '12-17', '12-26'], // Monat-Tag
         start: 96, // 1:36
         end: 150 // 2:30
+    },
+    {
+        title: 'Paint It Black',
+        artist: 'The Rolling Stones',
+        youtubeId: 'O4irXQhgMqg', // offizielles Lyric Video (ABKCOVEVO)
+        start: 62, // 1:02
+        end: 86 // 1:26
     }
 ];

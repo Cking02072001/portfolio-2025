@@ -2,6 +2,7 @@
     // Walkman mit dem Song des Tages
     import { onMount } from 'svelte';
     import Doodle from '$lib/components/Doodle.svelte';
+    import { reveal } from '$lib/actions/reveal';
     import { songs, firstDay } from '$lib/data/songs';
     import { startTape, endTape } from '$lib/audio/walkman';
 
@@ -150,7 +151,7 @@
             <p class="state" aria-live="polite">{playing ? 'läuft gerade' : 'drück auf Play'}</p>
         </div>
 
-        <div class="info">
+        <div class="info" use:reveal={{ delay: 250, stagger: 110, y: 22 }}>
             <p class="hand-note">Heute auf Kassette</p>
             <h3>{song.title}</h3>
             <Doodle variant="underline" size={170} style="margin: -4px 0 8px 2px;" />

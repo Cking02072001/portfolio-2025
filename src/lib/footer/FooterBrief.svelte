@@ -84,6 +84,9 @@
         .card { grid-template-columns: 1fr; padding: 26px; }
         .left { padding: 0 0 26px; border-right: 0; border-bottom: 1.5px solid var(--color-black); }
         .right { padding: 26px 0 0; }
+        dd a { display: block; padding: 6px 0; }
+        .imprint { padding: 12px 16px; }
+        .slot { padding-bottom: 38px; }
     }
     @media (prefers-reduced-motion: reduce) {
         .line { stroke-dashoffset: 0; }

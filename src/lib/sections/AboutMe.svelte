@@ -1,6 +1,7 @@
 <script lang="ts">
     import PortraitSketch from "$lib/components/PortraitSketch.svelte";
     import Doodle from "$lib/components/Doodle.svelte";
+    import { reveal } from "$lib/actions/reveal";
 
     let { 
         description = "Designerin. Tirolerin. Zu ehrgeizig für ihren eigenen Seelenfrieden. Ich mache Branding, Web und Socials und hab dabei ein Faible für Dinge, die man anfassen will.",
@@ -47,7 +48,7 @@
 </script>
 
 <section class="split-hero">
-    <div class="left-content">
+    <div class="left-content" use:reveal={{ stagger: 160, y: 26 }}>
         <p>{description}</p>
         <p>{Text}</p>
         <span class="hand-note">
@@ -56,7 +57,7 @@
         </span>
     </div>
     
-    <div class="right-content">
+    <div class="right-content" use:reveal={{ delay: 150, y: 44 }}>
         <Doodle variant="arrow" size={84} rotate={-16} style="position: absolute; top: 18%; left: 2%; z-index: 2;" />
         <PortraitSketch />
     </div>
@@ -153,7 +154,7 @@
         .left-content {
             width: 100%;
             height: auto;
-            padding: 120px 20px 40px 20px;
+            padding: 48px 20px 32px 20px;
             gap: 20px;
         }
 
