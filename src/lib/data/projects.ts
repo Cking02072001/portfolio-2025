@@ -292,6 +292,28 @@ export const projects: Project[] = [
 
 export const wipProjects: Project[] = [
     {
+        id: "rhinestone-eyes",
+        tags: ["Projects", "Musikvisualisierung"],
+        title: "Rhinestone Eyes",
+        shortDescription: "Interaktive Musikvisualisierung zu „Rhinestone Eyes“ von Gorillaz",
+        longDescription: "Ein Auge öffnet sich. In der Iris glitzern dieselben Steine, die später vom Himmel fallen. Für meine interaktive Visualisierung von „Rhinestone Eyes“ habe ich aus dem Schliff eines Strasssteins eine ganze Bildwelt entwickelt. Der Gesang gibt den Wörtern ihren Einsatz, das Schlagzeug bringt die Facetten zum Pulsieren.",
+        mainImage: "/Photos/Rhinestone Eyes/Main.jpg",
+        // Videos (.mp4) erscheinen in der Galerie als Video, Vorschaubild: gleicher Name mit -Poster.jpg
+        images: [
+            "/Photos/Rhinestone Eyes/01.jpg",
+            "/Photos/Rhinestone Eyes/02.jpg",
+            "/Photos/Rhinestone Eyes/03.jpg",
+            "/Photos/Rhinestone Eyes/Showreel.mp4",
+            "/Photos/Rhinestone Eyes/05.jpg",
+            "/Photos/Rhinestone Eyes/06.jpg",
+            "/Photos/Rhinestone Eyes/07.jpg"
+        ],
+        defaultImage: "/Photos/Rhinestone Eyes/Idle.png",
+        hoverImage: "/Photos/Rhinestone Eyes/Hover.png",
+        projectButtonLabel: "Visualisierung abspielen",
+        projectButtonLink: "/rhinestone-eyes/"
+    },
+    {
         id: "Edelmanns",
         tags: ["Projects", "Webdesign"],
         title: "Edelmanns Villa & Suites",
