@@ -25,8 +25,12 @@
         return foundProject;
     });
 
+    // Videos in der Galerie spielen direkt in ihrer Kachel und fehlen in der Lightbox
+    const istVideo = (src: string) => /\.mp4$/i.test(src);
+    const posterVon = (src: string) => src.replace(/\.mp4$/i, '-Poster.jpg');
+
     // Hauptbild und Galerie bilden zusammen die Lightbox-Reihenfolge
-    let lightboxImages = $derived([project.mainImage, ...(project.images ?? [])]);
+    let lightboxImages = $derived([project.mainImage, ...(project.images ?? []).filter((src) => !istVideo(src))]);
     let lightboxIndex = $state(-1);
     // Fehlt das Hauptbild noch, zeigt die Seite den Titel auf Papier
     let mainFailed = $state(false);
@@ -135,7 +139,7 @@
             <p class="body">{project.longDescription}</p>
 <div class="button-group">
     {#if project.projectButtonLabel && project.projectButtonLink}
-        <a href={project.projectButtonLink} target="_blank" rel="noopener noreferrer" class="project-button">
+        <a href={project.projectButtonLink} target={project.projectButtonLink.startsWith('/') ? undefined : '_blank'} rel="noopener noreferrer" class="project-button">
             {project.projectButtonLabel}
         </a>
     {/if}
@@ -160,7 +164,11 @@
             <div class="bento-grid">
                 {#each project.images as img, i}
                     <div class="bento-item" style:grid-column="span {spans[i]}" use:reveal={{ delay: (i % 3) * 100, y: 40 }}>
-                        <button class="zoom" onclick={() => (lightboxIndex = i + 1)} aria-label="Bild {i + 1} vergrößern">
+                        {#if istVideo(img)}
+                            <!-- svelte-ignore a11y_media_has_caption -->
+                            <video src={img} poster={posterVon(img)} controls playsinline preload="none" aria-label="{project.title}, Video"></video>
+                        {:else}
+                        <button class="zoom" onclick={() => (lightboxIndex = lightboxImages.indexOf(img))} aria-label="Bild {i + 1} vergrößern">
                             <img
                                 src={img}
                                 alt="{project.title}, Detailansicht {i + 1} von {project.images.length}"
@@ -168,6 +176,7 @@
                                 decoding="async"
                             />
                         </button>
+                        {/if}
                     </div>
                 {/each}
             </div>
@@ -373,6 +382,14 @@
 
         &:hover img {
             transform: scale(1.03);
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: var(--color-black);
         }
     }
 
