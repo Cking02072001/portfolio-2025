@@ -314,6 +314,27 @@ export const wipProjects: Project[] = [
         projectButtonLink: "/rhinestone-eyes/"
     },
     {
+        id: "paint-it-black",
+        tags: ["Projects", "Musikvisualisierung"],
+        title: "Paint It, Black",
+        shortDescription: "Interaktive Musikvisualisierung zu „Paint It, Black“ von The Rolling Stones",
+        longDescription: "Eine rote Tür, ein zerspringendes Herz und ein Auge, das uns direkt ansieht. In meiner interaktiven Interpretation von „Paint It, Black“ geben die Schlagzeugakzente den Farbwechsel vor. Aus der Wellenform der Musik entstehen das Meer und die Kontur der Iris.",
+        mainImage: "/Photos/Paint It Black/Main.jpg",
+        images: [
+            "/Photos/Paint It Black/01.jpg",
+            "/Photos/Paint It Black/02.jpg",
+            "/Photos/Paint It Black/03.jpg",
+            "/Photos/Paint It Black/Showreel.mp4",
+            "/Photos/Paint It Black/05.jpg",
+            "/Photos/Paint It Black/06.jpg",
+            "/Photos/Paint It Black/07.jpg"
+        ],
+        defaultImage: "/Photos/Paint It Black/Idle.png",
+        hoverImage: "/Photos/Paint It Black/Hover.png",
+        projectButtonLabel: "Visualisierung abspielen",
+        projectButtonLink: "/paint-it-black/"
+    },
+    {
         id: "Edelmanns",
         tags: ["Projects", "Webdesign"],
         title: "Edelmanns Villa & Suites",
